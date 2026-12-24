@@ -1130,7 +1130,7 @@ xstart(2);
 /* ================= TOXIC SMASH: EDITOR LEVEL ================= */
 /* Bảng 9x15 ô, mỗi ô 4x4 giọt axit, 60 nhịp mỗi giây. Chạy tất định nên máy kiểm tra và người chơi ra cùng kết quả.
    Level: {n,mv,hp,st2,m:[15 hàng],x:{"cột,hàng":{c:màu,d:'L'|'R',on:0|1,k:kiểu}}} */
-const LB={DROP:6.25,TANK:32,BUCKET:24},LB_SOLID='#sSgbwrlBvAxTuLZfoVi',LB_SHOT='#bgwlvBcAxTuLOW';
+const LB={DROP:6.25,TANK:32,BUCKET:24},LB_SOLID='#sSgbwrlBvAxhTuLZfoVi',LB_SHOT='#bgwlvBcAxhTuLOW';
 const lbP=(s,i)=>s.x[i]||{};
 const lbFill=(s,i)=>{const x=i%9*4,y=(i/9|0)*4;for(let b=0;b<4;b++)for(let a=0;a<4;a++)s.w[(y+b)*36+x+a]=1};
 const lbNew=l=>{const g=l.m.flatMap(r=>[...r]),x={},on={},hp={};for(const k in l.x||{}){const[a,b]=k.split(',').map(Number);x[b*9+a]=l.x[k]}
@@ -1141,14 +1141,14 @@ const lbEnd=(s,o,why)=>{if(!s.out){s.out=o;s.why=why}};
 const lbBreak=(s,i)=>{const k=s.g[i];s.g[i]='.';delete s.t[i];s.quiet=0;s.fx.push([i,k]);if(k=='v')lbFill(s,i)};
 const lbTip=(s,i)=>{let d=lbP(s,i).d=='L'?-1:1;if(lbHard(s,i+d)&&!lbHard(s,i-d))d=-d;s.g[i]='.';s.quiet=0;s.fx.push([i,'u']);s.em.push({i:i+d,n:LB.BUCKET+(s.load[i]||0),r:6});delete s.load[i]};
 const lbOpen=(s,i)=>{if(s.used[i])return false;s.used[i]=1;s.quiet=0;s.fx.push([i,'T']);s.em.push({i:i+9,n:LB.TANK,r:lbP(s,i).k=='break'?4:2});return true};
-const lbBoom=(s,i)=>{const X=i%9,Y=i/9|0;s.g[i]='.';delete s.t[i];s.quiet=0;s.fx.push([i,'boom']);for(let b=-1;b<2;b++)for(let a=-1;a<2;a++){const x=X+a,y=Y+b,j=y*9+x;if(x<0||x>8||y<0||y>14)continue;const k=s.g[j];if(k=='B')s.t[j]=Math.min(s.t[j]??99,9);else if(k=='C')lbEnd(s,'lose','Dân thường dính vụ nổ.');else if(k=='A')s.g[j]='M';else if(k=='T')lbOpen(s,j);else if(k=='u')lbTip(s,j);else if('#sgbwrlcvx'.includes(k))lbBreak(s,j)}};
+const lbBoom=(s,i)=>{const X=i%9,Y=i/9|0;s.g[i]='.';delete s.t[i];s.quiet=0;s.fx.push([i,'boom']);for(let b=-1;b<2;b++)for(let a=-1;a<2;a++){const x=X+a,y=Y+b,j=y*9+x;if(x<0||x>8||y<0||y>14)continue;const k=s.g[j];if(k=='B')s.t[j]=Math.min(s.t[j]??99,9);else if(k=='C')lbEnd(s,'lose','Dân thường dính vụ nổ.');else if(k=='A')s.g[j]='M';else if(k=='T')lbOpen(s,j);else if(k=='u')lbTip(s,j);else if('#sgbwrlcvxh'.includes(k))lbBreak(s,j)}};
 const lbLever=(s,i)=>{const c=lbP(s,i).c;s.quiet=0;s.used[i]=s.used[i]?0:1;s.fx.push([i,'L']);let n=0;if(c)s.g.forEach((k,j)=>{if('fVG'.includes(k)&&lbP(s,j).c==c){s.on[j]=s.on[j]?0:1;n++}});return n>0};
 /* một phát đạn trúng ô i; trả về false nếu phát đó phí */
 const lbHit=(s,i)=>{const k=s.g[i],p=lbP(s,i);s.quiet=0;s.still=0;if(k=='B'){lbBoom(s,i);return true}if(k=='A'){s.g[i]='M';s.fx.push([i,'A']);return true}
 if(k=='s'&&s.st2){if(s.crack[i])lbBreak(s,i);else{s.crack[i]=1;s.fx.push([i,'hit'])}return true}
 if(k=='L'&&lbLever(s,i))return true;if(k=='T'&&p.k!='cycle'&&lbOpen(s,i))return true;if(k=='u'&&p.k!='load'){lbTip(s,i);return true}
 if((k=='O'||k=='W')&&i%9!=4&&!lbHung(s,i)){s.mom[i]=i%9<4?-1:1;s.fx.push([i,'hit']);return true}
-if('#bgwlvcx'.includes(k)){lbBreak(s,i);return true}s.fx.push([i,'hit']);return false};
+if('#bgwlvcxh'.includes(k)){lbBreak(s,i);return true}s.fx.push([i,'hit']);return false};
 const lbHard=(s,i)=>i<0||LB_SOLID.includes(s.g[i]);
 const lbHung=(s,i)=>{let u=i-9;while(u>=0&&s.g[u]=='c')u-=9;return u!=i-9&&lbHard(s,u)};
 /* xích chéo: tìm điểm treo rồi vẽ cung đung đưa qua các ô */
@@ -1163,7 +1163,7 @@ for(let i=0;i<135;i++)if(g[i]=='f'&&s.on[i]){const d=lbP(s,i).d=='L'?-1:1;for(le
 /* 0 trống, 1 chặn, 2 hố (quái, dân, ra ngoài) */
 const tile=(x,y)=>x<0||x>35||y>59?2:y<0?1:T[(y>>2)*9+(x>>2)],cell=(x,y)=>{const t=tile(x,y);return t||(w[y*36+x]?1:0)};
 const sink=(x,y)=>{if(x<0||x>35||y>59)return;const j=(y>>2)*9+(x>>2);if(g[j]=='C')return lbEnd(s,'lose','Axit chạm dân thường.');if(!(s.hp[j]>0))return;s.hp[j]-=LB.DROP;if(s.hp[j]<=0){g[j]='.';T[j]=0;s.fx.push([j,'dead'])}};
-const touch=(x,y)=>{if(x<0||x>35||y<0||y>59)return 0;const j=(y>>2)*9+(x>>2);if(T[j]!=1)return 0;const k=g[j];if(k=='w'||k=='x')s.t[j]??=72;else if(k=='r')s.t[j]??=180;else if(k=='B')s.t[j]??=60;else if(k=='l'){s.lime[j]=(s.lime[j]||0)+1;if(s.lime[j]>=16)lbBreak(s,j);return 1}
+const touch=(x,y)=>{if(x<0||x>35||y<0||y>59)return 0;const j=(y>>2)*9+(x>>2);if(T[j]!=1)return 0;const k=g[j];if(k=='w'||k=='x'||k=='h')s.t[j]??=72;else if(k=='r')s.t[j]??=180;else if(k=='B')s.t[j]??=60;else if(k=='l'){s.lime[j]=(s.lime[j]||0)+1;if(s.lime[j]>=16)lbBreak(s,j);return 1}
 else if(k=='i'){const c=lbP(s,j).c||0;let o=g.findIndex((q,z)=>q=='o'&&(lbP(s,z).c||0)==c);if(o<0)return 0;let e=s.em.find(e=>e.o==o);if(!e)s.em.push(e={i:o+9,o,n:0,r:3,w:15});e.n++;return 1}
 else if(k=='u'&&lbP(s,j).k=='load'){s.load[j]=(s.load[j]||0)+1;if(s.load[j]>=6)lbTip(s,j);return 1}return 0};
 const go=(p,x,y)=>{act=1;w[p]=0;if(tile(x,y)==2)sink(x,y);else w[y*36+x]=2};
@@ -1181,16 +1181,16 @@ if(done)continue;
 let best=99,bd=0;for(const e of[d,-d])for(let n=1;n<36;n++){if(wind[(y>>2)*9+((x+e*n)>>2)]==-e)break;const c=cell(x+e*n,y);if(c==1)break;if(c==2||cell(x+e*n,y+1)!=1){if(n<best){best=n;bd=e}break}}
 if(bd)go(p,x+bd*Math.min(best,2),y)}
 for(let p=0;p<2160;p++)if(w[p]==2)w[p]=1;
-for(const h in s.t){act=1;if(--s.t[h]>0)continue;const k=g[h];delete s.t[h];if(k=='B')lbBoom(s,+h);else if('wrx'.includes(k))lbBreak(s,+h)}
+for(const h in s.t){act=1;if(--s.t[h]>0)continue;const k=g[h];delete s.t[h];if(k=='B')lbBoom(s,+h);else if('wrxh'.includes(k))lbBreak(s,+h)}
 /* bóng đang đung đưa */
 if(s.sw){act=1;const o=s.sw;if(++o.c>=4){o.c=0;const j=o.path[o.p],k=g[o.i];let stop=j===undefined||j<0;if(!stop&&g[j]!='.'&&g[j]!='c')stop=!lbSmash(s,k,j)||g[j]!='.';if(k!='O'&&k!='W')s.sw=null;else if(stop){s.sw=null;s.fall[o.i]=0}else{g[j]=k;g[o.i]='.';o.i=j;o.p++}}}
 /* bóng và thùng: treo, rơi, lăn */
-const moved=new Set;for(let i=134;i>=0;i--){const k=g[i];if(!'OWx'.includes(k)||moved.has(i)||(s.sw&&s.sw.i==i))continue;if(lbHung(s,i)){s.fall[i]=0;continue}
-if(!s.sw&&k!='x'){const a=lbArc(s,i);if(a){s.sw=a;act=1;continue}}
+const moved=new Set;for(let i=134;i>=0;i--){const k=g[i];if(!'OWxh'.includes(k)||moved.has(i)||(s.sw&&s.sw.i==i))continue;if(lbHung(s,i)){s.fall[i]=0;continue}
+if(!s.sw&&k!='x'&&k!='h'){const a=lbArc(s,i);if(a){s.sw=a;act=1;continue}}
 const b=i+9,v=s.fall[i]||0,mv=(j,f,m)=>{for(let c=i-9;c>=0&&g[c]=='c'&&f;c-=9)g[c]='.';g[j]=k;g[i]='.';for(const o of[s.fall,s.mom,s.t])delete o[i];s.fall[j]=f;if(m)s.mom[j]=m;moved.add(j)};
 if(b>134){g[i]='.';act=1;continue}
 if(g[b]=='.'||g[b]=='c'||(v>=8&&'gvbBu'.includes(g[b]))){if(v%8<7){s.fall[i]=v+1;act=1;continue}if(g[b]!='.'&&g[b]!='c'){act=1;if(!lbSmash(s,k,b)){s.fall[i]=0;continue}if(g[i]!=k||g[b]!='.'){s.fall[i]=v+1;continue}}act=1;mv(b,v+1,s.mom[i]);continue}
-s.fall[i]=0;let m=k=='x'?0:s.mom[i]||0;const u=g[b],wi=wind[i];if(u=='V'&&s.on[b]&&wi!=(lbP(s,b).d=='L'?1:-1))m=lbP(s,b).d=='L'?-1:1;else if(u=='P'&&k!='x')m=lbP(s,b).d=='L'?-1:1;
+s.fall[i]=0;/* gỗ nặng chỉ rơi thẳng: chạm gì, kể cả đầu quái, là nằm yên */if(k=='h')continue;let m=k=='x'?0:s.mom[i]||0;const u=g[b],wi=wind[i];if(u=='V'&&s.on[b]&&wi!=(lbP(s,b).d=='L'?1:-1))m=lbP(s,b).d=='L'?-1:1;else if(u=='P'&&k!='x')m=lbP(s,b).d=='L'?-1:1;
 else if(u=='Z'){let a=b%9,z=a;const y=b-b%9;while(a>0&&g[y+a-1]=='Z')a--;while(z<8&&g[y+z+1]=='Z')z++;m=Math.sign(b%9-(a+z)/2)||m}else if(wi&&k!='x')m=wi;
 if(!m){delete s.mom[i];continue}const x=i%9+m;if(x<0||x>8){g[i]='.';act=1;continue}const j=i+m;if(g[j]=='.'||g[j]=='c'||(k!='x'&&'gv'.includes(g[j])&&s.mom[i])){act=1;const r=(s.mr=s.mr||{});r[i]=(r[i]||0)+1;if(r[i]<7){s.mom[i]=m;continue}delete r[i];if(g[j]!='.'&&g[j]!='c')lbSmash(s,k,j);mv(j,k=='x'?0:8,k=='x'?0:m)}else delete s.mom[i]}
 /* 15 giây không có gì vỡ thì coi như đứng yên, phòng khi bóng lăn qua lại mãi */
@@ -1217,7 +1217,7 @@ const lbApk=l=>{const x={};for(const[a,b,c,d,o,k]of l.ex){const t=l.m[b]?.[a],p=
 return{n:/^Level/.test(l.nm)?'Level '+l.n:l.nm,mv:l.mv,hp:l.hp,st2:false,m:l.m.slice(1),x,apk:l.n}};
 {
 const KEY='toxic-lab-v2',DEV='LfVGTuPio';
-const GR=[['Khối',[['#','Đất','Vỡ sau 1 phát. Axit không ăn.'],['s','Đá','Chỉ TNT phá được.'],['S','Thép','Không gì phá được.'],['b','Gạch','Vỡ sau 1 phát. Axit không ăn.'],['g','Kính','Vỡ sau 1 phát hoặc khi bóng rơi trúng. Axit không ăn.'],['w','Gỗ','Vỡ sau 1 phát. Axit ăn tan sau 1,2 giây.'],['r','Gỉ sét','Đạn không phá được. Axit ăn tan sau 3 giây.'],['l','Vôi','Vỡ sau 1 phát. Hút 1 ô axit rồi tan.'],['x','Thùng gỗ','Rơi khi mất chỗ đỡ. Axit ăn tan.']]],
+const GR=[['Khối',[['#','Đất','Vỡ sau 1 phát. Axit không ăn.'],['s','Đá','Chỉ TNT phá được.'],['S','Thép','Không gì phá được.'],['b','Gạch','Vỡ sau 1 phát. Axit không ăn.'],['g','Kính','Vỡ sau 1 phát hoặc khi bóng rơi trúng. Axit không ăn.'],['w','Gỗ','Vỡ sau 1 phát. Axit ăn tan sau 1,2 giây.'],['r','Gỉ sét','Đạn không phá được. Axit ăn tan sau 3 giây.'],['l','Vôi','Vỡ sau 1 phát. Hút 1 ô axit rồi tan.'],['x','Thùng gỗ','Rơi khi mất chỗ đỡ. Băng chuyền chở được. Axit ăn tan.'],['h','Gỗ nặng','Rơi thẳng khi mất chỗ đỡ. Rơi lên đầu quái thì nằm yên ở đó và che axit. Vỡ sau 1 phát, axit ăn tan sau 1,2 giây.']]],
 ['Axit',[['a','Axit','Chảy xuống khi có đường. Một ô bằng 100 axit.'],['v','Lọ axit','Vỡ khi trúng đạn hoặc bóng, đổ ra 1 ô axit.'],['T','Bình chứa','Xả 2 ô axit xuống phía dưới khi mở.'],['u','Xô lật','Đổ 1,5 ô axit sang một bên.'],['i','Ống vào','Hút axit, đưa sang ống ra cùng màu.'],['o','Ống ra','Nhả axit xuống phía dưới.']]],
 ['Nhân vật',[['M','Quái','Diệt hết quái là thắng.'],['A','Quái đội mũ','Phải bắn hoặc cho nổ gần để hất mũ trước.'],['F','Quái béo','Cần gấp đôi axit.'],['C','Dân thường','Dính axit hoặc vụ nổ là thua ngay.']]],
 ['Bóng và TNT',[['B','TNT','Nổ vùng 3×3. Đạn, bóng hoặc axit đều kích được.'],['c','Xích','Đặt dọc để treo. Thêm một dây chéo thì bóng sẽ đung đưa.'],['O','Bóng sắt','Phá kính và lọ. Bắn vào thì lăn ra xa giữa bảng.'],['W','Bóng phá tường','Như bóng sắt, phá được cả gạch.']]],
@@ -1374,6 +1374,7 @@ const tile=(g,k,x,y,p,near,on)=>{const X=x*40,Y=y*40;if(FL[k]){g.fillStyle=FL[k]
 g.fillStyle=FL[k][1];if(!near(0,-1))g.fillRect(X,Y,40.5,4);g.fillStyle='#0006';if(!near(0,1))g.fillRect(X,Y+36,40.5,4.5);if(!near(-1,0))g.fillRect(X,Y,3,40.5);if(!near(1,0))g.fillRect(X+37,Y,3.5,40.5);return}
 if(k=='a'){g.fillStyle='#9be31a';g.fillRect(X,Y,40.5,40.5);g.fillStyle='#d9ff70';g.beginPath();g.arc(X+12,Y+26,4,0,7);g.arc(X+27,Y+13,3,0,7);g.fill();return}
 if(k=='l'){g.fillStyle='#f3efe2';g.beginPath();g.roundRect(X+3,Y+5,34,33,9);g.fill();g.fillStyle='#b8ad90';g.fillRect(X+10,Y+3,20,5);g.fillStyle='#5b533f';g.font='700 14px "Be Vietnam Pro",sans-serif';g.textAlign='center';g.fillText('VÔI',X+20,Y+28);return}
+if(k=='h'){g.fillStyle='#4a2812';g.beginPath();g.roundRect(X+1,Y+1,38,38,4);g.fill();g.fillStyle='#8a5527';for(const b of[4,15,26])g.fillRect(X+4,Y+b,32,9.5);g.fillStyle='#b07a42';for(const b of[4,15,26])g.fillRect(X+4,Y+b,32,2);g.fillStyle='#56626e';g.fillRect(X+7,Y+1,6,38);g.fillRect(X+27,Y+1,6,38);g.fillStyle='#c8d2dc';for(const a of[10,30])for(const b of[8,20,32]){g.beginPath();g.arc(X+a,Y+b,1.8,0,7);g.fill()}return}
 const e=img(k,p.c);if(!e)return;g.save();if((k=='V'||k=='u'||k=='f'||k=='P')&&p.d=='L'){g.translate(2*X+40,0);g.scale(-1,1)}if('fVG'.includes(k)&&(k=='G'?on:!on))g.globalAlpha*=.42;k=='F'?g.drawImage(e,X-6,Y-12,52,52):g.drawImage(e,X,Y,40,40);g.restore();
 if('fVuP'.includes(k)){const d=p.d=='L'?-1:1,A=X+20+d*8;g.fillStyle='#fff';g.strokeStyle='#17102a';g.lineWidth=2;g.beginPath();g.moveTo(A+d*8,Y+8);g.lineTo(A-d*3,Y+2);g.lineTo(A-d*3,Y+14);g.closePath();g.stroke();g.fill()}};
 const bg='#1b2632',board=(g,G,p,on)=>G.forEach((k,i)=>{if(k!='.')tile(g,k,i%9,i/9|0,p(i),(a,b)=>{const x=i%9+a,y=(i/9|0)+b;return x<0||x>8||y<0||y>14||!!FL[G[y*9+x]]},on(i))});
