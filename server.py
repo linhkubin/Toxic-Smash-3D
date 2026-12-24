@@ -28,6 +28,17 @@ def read():
     return data, hashlib.sha256(data).hexdigest()[:16]
 
 
+# Các khối mà bản trang trước khi có header X-Blocks hiểu được.
+OLD_BLOCKS = ".#sSbgwrlxhavTuioMAFCBcOWLGfVZP"
+
+
+def blocks(data):
+    try:
+        return {k for lv in json.loads(data)["levels"] for row in lv["m"] for k in row}
+    except (ValueError, KeyError, TypeError):
+        return set()
+
+
 class Handler(SimpleHTTPRequestHandler):
     def end_headers(self):
         self.send_header("X-Editor", "1")
@@ -70,6 +81,9 @@ class Handler(SimpleHTTPRequestHandler):
             # File đã đổi từ lần trang đọc gần nhất (ví dụ vừa git pull): trang phải gộp lại trước.
             if self.headers.get("X-Rev", "") != read()[1]:
                 return self.reply(409)
+            # Trang cũ không biết khối mới sẽ làm mất các màn dùng khối đó: không cho ghi.
+            if blocks(read()[0]) - set(self.headers.get("X-Blocks", OLD_BLOCKS)):
+                return self.reply(426)
             tmp = FILE + ".tmp"
             with open(tmp, "wb") as f:
                 f.write(body)
